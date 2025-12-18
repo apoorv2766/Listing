@@ -1,40 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📦 Product Management Dashboard
 
-## Getting Started
+A responsive product management dashboard built with **Next.js**, **TypeScript**, **Redux Toolkit**, and **Material UI**.  
+The application uses the public **DummyJSON API** to demonstrate pagination, search, filtering, and product management workflows.
 
-First, run the development server:
+---
 
+## 🚀 Features
+
+### Product Listing
+- Responsive grid layout
+- Pagination with Next / Previous controls
+- Skeleton loaders during data fetch
+- Empty state handling
+
+### Search
+- Product search with 400ms debounce
+- Pagination resets on search
+- “No results found” state
+
+### Category Filter
+- Categories fetched from API
+- Filter products using category slug
+- Pagination resets on category change
+
+### State Persistence
+- Page number, search term, and category persist:
+  - On browser refresh
+  - When navigating back from Edit page
+- Implemented using **URL query parameters + Redux**
+
+### Add Product
+- Form built with **Formik + Yup**
+- Field-level validation
+- POST request to DummyJSON API
+- Success toast notification
+- Redirect to product listing
+
+### Edit Product
+- Pre-filled form with existing product data
+- PUT request to update product
+- Success toast notification
+- Redirect to product listing
+- Preserves list state on return
+
+### UI Enhancements
+- Skeleton loaders using Material UI
+- Toast notifications using `react-toastify`
+- Clean and responsive UI
+
+---
+
+## 🧠 Tech Stack
+
+- Next.js (Pages Router)
+- TypeScript
+- Redux Toolkit
+- Material UI (MUI)
+- Formik + Yup
+- Axios
+- react-toastify
+
+---
+
+## 📂 Folder Structure
+
+src/
+├─ pages/
+│ ├─ products/
+│ │ ├─ index.tsx
+│ │ ├─ add.tsx
+│ │ └─ [id]/edit.tsx
+│ └─ _app.tsx
+│
+├─ components/
+│ ├─ ProductCard.tsx
+│ ├─ ProductFilters.tsx
+│ ├─ PaginationControls.tsx
+│ ├─ ProductForm.tsx
+│ ├─ ProductSkeleton.tsx
+│ └─ productFormSchema.ts
+│
+├─ hooks/
+│ ├─ useDebouncedValue.ts
+│ ├─ usePaginatedProducts.ts
+│ └─ usePersistedState.ts
+│
+├─ services/
+│ └─ productApi.ts
+│
+├─ store/
+│ ├─ index.ts
+│ └─ productSlice.ts
+│
+└─ types/
+└─ product.ts
+
+
+---
+
+## 🔧 Installation & Setup
+
+### 1. Clone the repository
 ```bash
+git clone <repository-url>
+cd product-dashboard
+
+npm install
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+🌐 API Used
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+All data is fetched from the public DummyJSON API:
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Products: https://dummyjson.com/products
 
-## Learn More
+Search: https://dummyjson.com/products/search
 
-To learn more about Next.js, take a look at the following resources:
+Categories: https://dummyjson.com/products/categories
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+Add Product: https://dummyjson.com/products/add
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Update Product: https://dummyjson.com/products/{id}
 
-## Deploy on Vercel
+Note: DummyJSON returns mocked responses.
+Added or edited products do not persist in the listing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+📌 Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Redux is used for global state management
+
+URL query parameters are used for state persistence
+
+Custom hooks are used to keep components clean and reusable
+
+UI focuses on usability and clarity
+
